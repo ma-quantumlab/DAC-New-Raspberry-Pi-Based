@@ -50,10 +50,10 @@ cat > Makefile <<EOF
 obj-m += ${MODULE_NAME}.o
 
 all:
-        make -C /lib/modules/${KVER}/build M=\$(PWD) modules
+$(printf '\t')make -C /lib/modules/${KVER}/build M=\$(PWD) modules
 
 clean:
-        make -C /lib/modules/${KVER}/build M=\$(PWD) clean
+$(printf '\t')make -C /lib/modules/${KVER}/build M=\$(PWD) clean
 EOF
 
 # build
@@ -83,11 +83,11 @@ cp -a "${TMPDIR}/." "${BUILD_DIR}/"
 
 # create dkms.conf
 cat > "${BUILD_DIR}/dkms.conf" <<-EOF
-        PACKAGE_NAME="${MODULE_NAME}"
-        PACKAGE_VERSION="${DKMS_VER}"
-        BUILT_MODULE_NAME[0]="${MODULE_NAME}"
-        DEST_MODULE_LOCATION[0]="/kernel/drivers/iio/dac"
-        AUTOINSTALL="yes"
+  PACKAGE_NAME="${MODULE_NAME}"
+  PACKAGE_VERSION="${DKMS_VER}"
+  BUILT_MODULE_NAME[0]="${MODULE_NAME}"
+  DEST_MODULE_LOCATION[0]="/kernel/drivers/iio/dac"
+  AUTOINSTALL="yes"
 EOF
 
 # (also guard DKMS target path)
