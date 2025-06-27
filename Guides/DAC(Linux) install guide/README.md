@@ -75,7 +75,7 @@ ls /dev/spi*
 You should see **one or multiple** SPI devices depending on your system.\
 ![image.png](f21c9210-a33c-4d90-8c78-3b84f69bc80e.png)
 
-In the demo picture above, we are interested in */dev/spidev0.0* and */dev/spidev0.0*. Different names should appear on different hardware variants; however, if none exist, please check your previous steps.
+In the demo picture above, we are interested in */dev/spidev0.0* and */dev/spidev0.1*. Different names should appear on different hardware variants; however, if none exist, please check your previous steps.
 
 **WARNING: FOR RASPBERRY PI 5, */dev/spidev10.0* IS ALWAYS EXISTING AND IT IS USED FOR SOUTHBRIDGE COMMUNICATION. DO NOT MESS WITH THIS PORT.**
 
