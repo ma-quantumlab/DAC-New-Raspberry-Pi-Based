@@ -211,13 +211,3 @@ sudo ./dacctl \
 {commands} \ # functionality
 {parameters} # arguments used by the function
 ```
-
-
-```python
-
-```
-
-
-```python
-
-```
