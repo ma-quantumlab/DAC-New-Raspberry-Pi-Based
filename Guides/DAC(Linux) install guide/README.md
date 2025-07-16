@@ -116,7 +116,7 @@ cp ./DAC-New-Raspberry-Pi-Based/AD57xx-Install-Script.sh ~
 cp ./DAC-New-Raspberry-Pi-Based/dacctl.py ~
 ```
 
-Note: If you find yourself needing a password during the clone process, you may need to assign yourself a GPG key in order to gain access. Details may be found here. (https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+Note: You will need a valid token (key) to download this repo, this requires you to have a valid GitHub account, and also have the account access to the current repo. Details may be found here. (https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
 
 ## Step 4.
 Use the following command to make sure you have the correct file in the correct location, and assign permissions to execute.
