@@ -240,62 +240,120 @@ def cmd_ramp(args):
     print(f" Raw Δ (LSB):       min={min(raw_deltas)}, avg={sum(raw_deltas)/len(raw_deltas):.2f}, max={max(raw_deltas)}")
     print(f" Volt Δ (V):        min={min(volt_deltas):.6f}, avg={sum(volt_deltas)/len(volt_deltas):.6f}, max={max(volt_deltas):.6f}")
 
+def find_iio_device_by_label(target):
+    """Return full /sys/bus/iio/devices/iio:deviceX path whose label == target."""
+    base = "/sys/bus/iio/devices"
+    for entry in os.listdir(base):
+        if not entry.startswith("iio:device"):
+            continue
+        label_path = os.path.join(base, entry, "label")
+        try:
+            with open(label_path) as f:
+                if f.read().strip() == target:
+                    return os.path.join(base, entry)
+        except FileNotFoundError:
+            pass
+    raise FileNotFoundError(f"IIO device with label '{target}' not found")
+
+def find_device_by_suffix(idx):
+    """
+    Look through /sys/bus/iio/devices/iio:device*
+    and return the path+label of the entry whose
+    /label ends with _<idx>. Exits with error if none found.
+    """
+    base = "/sys/bus/iio/devices"
+    for dev in os.listdir(base):
+        if not dev.startswith("iio:device"):
+            continue
+        path = os.path.join(base, dev)
+        lbl_file = os.path.join(path, "label")
+        try:
+            with open(lbl_file, "r") as f:
+                label = f.read().strip()
+        except OSError:
+            continue
+        if label.endswith(f"_{idx}"):
+            return path, label
+
+    print(f"Error: no IIO device with label suffix '_{idx}' found", file=sys.stderr)
+    sys.exit(1)
 
 def main():
-    parser = MyArgumentParser(
+    parser = argparse.ArgumentParser(
         prog='dacctl',
         description='Control AD5780/AD5791 DAC via IIO sysfs',
-        epilog=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument('-c', '--channel', type=int, required=True,
-                        help='IIO channel (device) number (required)')
-    parser.add_argument('-d', '--dac', choices=['ad5780', 'ad5791'], required=True,
-                        help='DAC model: ad5780 or ad5791')
-    parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    parser.add_argument(
+        '-c', '--channel',
+        type=int,
+        required=True,
+        help='DAC index (the number after "_" in the label, e.g. 0 for ad5791_0)'
+    )
+    parser.add_argument(
+        '-v', '--verbose',
+        action='store_true',
+        help='Verbose output'
+    )
+
     sub = parser.add_subparsers(dest='command', required=True)
 
-    # subcommands
+    # set
     p = sub.add_parser('set', help='Set the output voltage')
-    p.add_argument('voltage', type=float, help='Voltage in volts (±10 V), type: float')
+    p.add_argument('voltage', type=float, help='Voltage in volts (±10 V)')
     p.set_defaults(func=cmd_set)
 
+    # read
     p = sub.add_parser('read', help='Read back current voltage')
     p.set_defaults(func=cmd_read)
 
+    # power
     p = sub.add_parser('power', help='Get or set powerdown status')
-    p.add_argument('power', nargs='?', help='Mode to set (down or up; if omitted, shows current)')
+    p.add_argument('power', nargs='?', help='Mode to set (down or up)')
     p.set_defaults(func=cmd_power)
 
+    # mode
     p = sub.add_parser('mode', help='Get or set powerdown mode')
     p.add_argument('mode', nargs='?', help='Mode to set (if omitted, shows current)')
     p.set_defaults(func=cmd_mode)
 
-    p = sub.add_parser('reset', help='Reset DAC via power cycle, will set the voltage output to the original value before reset')
+    # reset
+    p = sub.add_parser('reset', help='Reset DAC via power cycle')
     p.set_defaults(func=cmd_reset)
 
+    # ramp
     p = sub.add_parser('ramp', help='Ramp voltage to target at specified speed (V/s)')
-    p.add_argument('voltage', type=float, help='Target voltage in volts (±10 V), type: float')
-    p.add_argument('speed', type=float, help='Ramp speed in volts per second, type: float')
+    p.add_argument('voltage', type=float, help='Target voltage in volts (±10 V)')
+    p.add_argument('speed', type=float, help='Ramp speed in volts per second')
     p.set_defaults(func=cmd_ramp)
 
     args = parser.parse_args()
 
-    # set global IIO path
+    # Find the correct IIO directory by label suffix
     global IIO_PATH, MAX_RAW, SCALE
-    IIO_PATH = f'/sys/bus/iio/devices/iio:device{args.channel}'
+    IIO_PATH, label = find_device_by_suffix(args.channel)
 
-    # configure DAC parameters
-    if args.dac == 'ad5780':
+    # Infer DAC model and bit-width from label prefix
+    prefix = label.split('_', 1)[0]
+    if prefix == 'ad5780':
         bits = 18
+    elif prefix == 'ad5791':
+        bits = 20
     else:
-        bits = 20  # ad5791
-    
+        print(f"Error: unsupported DAC model '{prefix}' in label '{label}'", file=sys.stderr)
+        sys.exit(1)
+
+    args.dac = prefix
+
+    # Compute raw maximum and scale factor
     MAX_RAW = (1 << bits) - 1
     SCALE = (VMAX - VMIN) / MAX_RAW
 
-    args.func(args)
+    if args.verbose:
+        print(f"Using {IIO_PATH} → label='{label}', dac='{args.dac}', bits={bits}")
 
+    # Call the requested command
+    args.func(args)
 
 if __name__ == '__main__':
     main()
