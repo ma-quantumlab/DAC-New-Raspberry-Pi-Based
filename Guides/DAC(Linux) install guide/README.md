@@ -222,18 +222,4 @@ The command is separated into two parts below:
 {commands} \ # functionality
 {parameters} # arguments used by the function
 ```
-
-
-```python
-
-```
-
-
-```python
-
-```
-
-
-```python
-
-```
+While the ```-c N``` command automatically searches the ```iio:deviceX``` for label that matches ```label = ad57xx_N```.
