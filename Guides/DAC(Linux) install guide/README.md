@@ -180,7 +180,7 @@ ls /sys/bus/iio/devices/
 ```
 If everything works right, you should see one or multiple **iio:deviceX** in this folder.\
 ![Screenshot 2025-07-17 184004.png](fbdf16be-16c8-4514-84d4-2f34d605918e.png)\
-**NOTE: iio:deviceX is not the ID you defined in the device_tree_file.dts above, it is the kernel label. The actual name user defined is inside of ```\iio:deviceX\label```, shown in the following picture.**
+**NOTE: iio:deviceX is not the ID you defined in the device_tree_file.dts above, it is the kernel label. The actual name user defined is inside of ```\iio:deviceX\label```, shown in the following picture.**\
 ![Screenshot 2025-07-17 184225.png](49f34d8f-bd16-497b-9123-755049b263bb.png)
 
 Now, we can use the command to test our DAC setup. Type in the following command to access help about the program.
