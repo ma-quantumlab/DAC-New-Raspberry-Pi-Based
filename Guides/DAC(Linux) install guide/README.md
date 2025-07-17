@@ -161,11 +161,11 @@ In this demo, we are using a Raspberry Pi 5 and an AD5791 setup, so we edit the 
         label = "ad57XX_N";
         ```
         It must match ```N = device_channel, ad57XX = device_model```
-    - **This code defines the SPI bus communication frequency, max is 125MHz.**
+    - **This code defines the SPI bus CLK frequency, max is 125MHz.**
         ```bash
         spi-max-frequency = <10000000>;
         ```
-        The communication frequency is higher the better, as long as it does not affect the signal integrity.
+        The CLK frequency is higher the better, as long as it does not affect the signal integrity.
 
     - There is a demo file for the ```.dts``` file on the GitHub page for reference. (and in the folder, if you proceed from Step 3B, it is automatically downloaded into the repo folder.)
 After these modifications, save the file editor and exit, and the script will continue its work. Once it is done, perform a *reboot* as requested by the script.\
