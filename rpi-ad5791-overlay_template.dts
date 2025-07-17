@@ -1,0 +1,94 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2835", "brcm,bcm2708", "brcm,bcm2709", "brcm,bcm2711";
+
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			vdd: fixedregulator@0 {
+				compatible = "regulator-fixed";
+				regulator-name = "fixed-supply";
+				regulator-min-microvolt = <10000000>;
+				regulator-max-microvolt = <10000000>;
+				regulator-boot-on;
+			};
+		};
+	};
+
+	fragment@1 {
+		target-path = "/";
+		__overlay__ {
+			vss: fixedregulator@1 {
+				compatible = "regulator-fixed";
+				regulator-name = "fixed-supply";
+				regulator-min-microvolt = <10000000>;
+				regulator-max-microvolt = <10000000>;
+				regulator-boot-on;
+			};
+		};
+	};
+
+	fragment@2 {
+		target = <&spi0>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+			
+			cs-gpios = <&gpio 8 0>, <&gpio 7 0>, <&gpio 23 0>, <&gpio 24 0>;
+		
+			ad5791_0: ad5791@0 {
+				compatible = "adi,ad5791";
+				reg = <0>;
+				label = "ad5791_0";
+				spi-max-frequency = <10000000>;
+				spi-cpha;
+				vdd-supply = <&vdd>;
+				vss-supply = <&vss>;
+			};
+			ad5791_1: ad5791@1 {
+				compatible = "adi,ad5791";
+				reg = <1>;
+				label = "ad5791_1";
+				spi-max-frequency = <10000000>;
+				spi-cpha;
+				vdd-supply = <&vdd>;
+				vss-supply = <&vss>;
+			};
+			ad5780_2: ad5780@2 {
+				compatible = "adi,ad5780";
+				reg = <2>;
+				label = "ad5780_2";
+				spi-max-frequency = <10000000>;
+				spi-cpha;
+				vdd-supply = <&vdd>;
+				vss-supply = <&vss>;
+			};
+			ad5780_3: ad5780@3 {
+				compatible = "adi,ad5780";
+				reg = <3>;
+				label = "ad5780_3";
+				spi-max-frequency = <10000000>;
+				spi-cpha;
+				vdd-supply = <&vdd>;
+				vss-supply = <&vss>;
+			};
+		};
+	};
+
+	fragment@3 {
+		target = <&spidev0>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	fragment@4 {
+		target = <&spidev1>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+};
