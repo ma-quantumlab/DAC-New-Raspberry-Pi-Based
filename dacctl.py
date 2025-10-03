@@ -89,6 +89,15 @@ def cmd_set(args):
     write_attr('out_voltage0_raw', raw)
     print(f"Set {volts:.6f} V (raw={raw}) on {args.dac} channel at {IIO_PATH}")
 
+def cmd_setraw(args):
+    raw = int(args.raw)
+
+    if not (0 <= raw <= MAX_RAW):
+        print(f"Warning: raw value {raw} is outside of allowed range [0, {MAX_RAW}]", file=sys.stderr)
+        sys.exit(2)
+    write_attr('out_voltage0_raw', raw)
+    volts = raw_to_voltage(raw)
+    print(f"Set {volts:.6f} V (raw={raw}) on {args.dac} channel at {IIO_PATH}")
 
 def cmd_read(args):
     raw = get_current_raw()
@@ -302,6 +311,11 @@ def main():
     p = sub.add_parser('set', help='Set the output voltage')
     p.add_argument('voltage', type=float, help='Voltage in volts (±10 V)')
     p.set_defaults(func=cmd_set)
+
+    # setraw
+    p = sub.add_parser('setraw', help='Set the raw output voltage via bit code')
+    p.add_argument('raw', type=float, help='direct binary (±10 V). WARN: WILL NOT CHECK OVERBOUND')
+    p.set_defaults(func=cmd_setraw)
 
     # read
     p = sub.add_parser('read', help='Read back current voltage')
