@@ -1,5 +1,8 @@
 # DAC-New-Raspberry-Pi-Based
-DAC (New) based on Raspberry Pi, shares very similar hardware architecture with **DAC-New-Arduino-U4-Based** DAC Box. The advantage of this version is that it allows you to install both AD5791 and AD5780 so that you can mix and combine them in any number or order, depending on your needs. This is done by changing the **device tree config file**, which is explained in the software install guide of the system.
+DAC (New) based on Raspberry Pi, shares very similar hardware architecture with **DAC-New-Arduino-U4-Based** DAC Box. 
+
+This version is aimed at flexibility and robustness, supports integration for both AD5791 and AD5780, and combined in any number or order. Supports more advanced automation and operates more robustly.
+Requires a new Python wrapper.
 
 Note: For proper setup, you only need **AD57xx-Install-Script.sh** and **dacctl.py** in software; the rest of the parts in the repo are tutorials. If your TF card space is limited, you can only download these two files.
 

@@ -161,13 +161,14 @@ In this demo, we are using a Raspberry Pi 5 and an AD5791 setup, so we edit the 
         label = "ad57XX_N";
         ```
         It must match ```N = device_channel, ad57XX = device_model```
-    - **This code defines the SPI bus communication frequency, max is 125MHz.**
+    - **This code defines the SPI bus CLK frequency, max is 125MHz.**
         ```bash
         spi-max-frequency = <10000000>;
         ```
-        The communication frequency is higher the better, as long as it does not affect the signal integrity.
+        The CLK frequency is higher the better, as long as it does not affect the signal integrity.
 
     - There is a demo file for the ```.dts``` file on the GitHub page for reference. (and in the folder, if you proceed from Step 3B, it is automatically downloaded into the repo folder.)
+
 After these modifications, save the file editor and exit, and the script will continue its work. Once it is done, perform a *reboot* as requested by the script.\
 ![image.png](75caa6db-351b-4ffb-9333-35bb5dd715ee.png)
 
@@ -179,7 +180,7 @@ ls /sys/bus/iio/devices/
 ```
 If everything works right, you should see one or multiple **iio:deviceX** in this folder.\
 ![Screenshot 2025-07-17 184004.png](fbdf16be-16c8-4514-84d4-2f34d605918e.png)\
-**NOTE: iio:deviceX is not the ID you defined in the device_tree_file.dts above, it is the kernel label. The actual name user defined is inside of ```\iio:deviceX\label```, it is demonstrated in the following picture.**
+**NOTE: iio:deviceX is not the ID you defined in the device_tree_file.dts above, it is the kernel label. The actual name user defined is inside of ```\iio:deviceX\label```, shown in the following picture.**\
 ![Screenshot 2025-07-17 184225.png](49f34d8f-bd16-497b-9123-755049b263bb.png)
 
 Now, we can use the command to test our DAC setup. Type in the following command to access help about the program.
@@ -221,18 +222,4 @@ The command is separated into two parts below:
 {commands} \ # functionality
 {parameters} # arguments used by the function
 ```
-
-
-```python
-
-```
-
-
-```python
-
-```
-
-
-```python
-
-```
+While the ```-c N``` command automatically searches the ```iio:deviceX``` for label that matches ```label = ad57xx_N```.
