@@ -314,7 +314,7 @@ def main():
 
     # setraw
     p = sub.add_parser('setraw', help='Set the raw output voltage via bit code')
-    p.add_argument('raw', type=float, help='direct binary (±10 V). WARN: WILL NOT CHECK OVERBOUND')
+    p.add_argument('raw', type=int, help='direct binary (±10 V).')
     p.set_defaults(func=cmd_setraw)
 
     # read
